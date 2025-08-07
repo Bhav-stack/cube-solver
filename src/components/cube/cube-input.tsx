@@ -2,13 +2,13 @@
 'use client';
 
 import { CubeFace } from './cube-face';
-import { FACE_LAYOUT, type FaceName, NOTATION_MAP, COLOR_NAMES, LongFaceName } from '@/lib/constants';
+import { FACE_LAYOUT, type FaceName, NOTATION_MAP, COLOR_NAMES, LongFaceName, CubeState } from '@/lib/constants';
 import type { Dispatch, SetStateAction } from 'react';
 import { useToast } from '@/hooks/use-toast';
 
 interface CubeInputProps {
-  cubeState: Record<FaceName, FaceName[][]>;
-  setCubeState: Dispatch<SetStateAction<Record<FaceName, FaceName[][]>>>;
+  cubeState: CubeState;
+  setCubeState: Dispatch<SetStateAction<CubeState>>;
   selectedColor: FaceName;
   disabled?: boolean;
 }
@@ -23,7 +23,7 @@ export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = f
     for (const f of Object.values(cubeState)) {
       for (const r of f) {
         for (const color of r) {
-            if(colorCounts[color] !== undefined) {
+            if(color !== 'E' && colorCounts[color] !== undefined) {
                 colorCounts[color]++;
             }
         }
@@ -36,7 +36,7 @@ export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = f
       toast({
         variant: 'destructive',
         title: 'Color Limit Reached',
-        description: `You cannot use the ${COLOR_NAMES[NOTATION_MAP[selectedColor]]} color more than 9 times.`,
+        description: `You cannot use the ${COLOR_NAMES[NOTATION_MAP[selectedColor] as LongFaceName]} color more than 9 times.`,
       });
       return;
     }
@@ -73,4 +73,3 @@ export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = f
     </div>
   );
 }
-

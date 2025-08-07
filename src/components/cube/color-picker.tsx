@@ -2,14 +2,14 @@
 'use client';
 
 import { useMemo } from 'react';
-import { COLORS, COLOR_NAMES, LongFaceName, LONG_FACE_NAMES, REVERSE_NOTATION_MAP, FaceName } from '@/lib/constants';
+import { COLORS, COLOR_NAMES, LongFaceName, LONG_FACE_NAMES, REVERSE_NOTATION_MAP, FaceName, CubeState } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { Dispatch, SetStateAction } from 'react';
 
 interface ColorPickerProps {
   selectedColor: LongFaceName;
   setSelectedColor: Dispatch<SetStateAction<LongFaceName>>;
-  cubeState: Record<FaceName, FaceName[][]>;
+  cubeState: CubeState;
 }
 
 export function ColorPicker({ selectedColor, setSelectedColor, cubeState }: ColorPickerProps) {
@@ -18,7 +18,7 @@ export function ColorPicker({ selectedColor, setSelectedColor, cubeState }: Colo
     for (const face of Object.values(cubeState)) {
       for (const row of face) {
         for (const color of row) {
-          if (counts[color] !== undefined) {
+          if (color !== 'E' && counts[color] !== undefined) {
             counts[color]++;
           }
         }

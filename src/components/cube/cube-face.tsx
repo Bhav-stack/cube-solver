@@ -2,10 +2,11 @@
 
 import { COLORS, type FaceName, NOTATION_MAP, LongFaceName } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import { CubeState } from '@/lib/constants';
 
 interface CubeFaceProps {
   face: FaceName;
-  faceState: FaceName[][];
+  faceState: ('U'|'D'|'L'|'R'|'F'|'B'|'E')[][];
   onSquareClick: (face: FaceName, row: number, col: number) => void;
   disabled?: boolean;
 }

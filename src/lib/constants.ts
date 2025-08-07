@@ -9,22 +9,24 @@ export const COLORS: Record<string, string> = {
   Empty: 'bg-gray-200', // Empty placeholder
 } as const;
 
-export const COLOR_NAMES: Record<LongFaceName, string> = {
+export const COLOR_NAMES: Record<LongFaceName | 'Empty', string> = {
   Up: 'White',
   Down: 'Yellow',
   Front: 'Green',
   Back: 'Blue',
   Left: 'Orange',
   Right: 'Red',
+  Empty: 'Empty'
 };
 
-export const NOTATION_MAP: Record<FaceName, LongFaceName> = {
+export const NOTATION_MAP: Record<FaceName | 'E', LongFaceName | 'Empty'> = {
   U: 'Up',
   D: 'Down',
   F: 'Front',
   B: 'Back',
   L: 'Left',
   R: 'Right',
+  E: 'Empty',
 };
 
 export const REVERSE_NOTATION_MAP: Record<LongFaceName, FaceName> = {
@@ -43,7 +45,10 @@ export type FaceName = typeof FACE_NAMES[number];
 export const LONG_FACE_NAMES = ['Up', 'Left', 'Front', 'Right', 'Back', 'Down'] as const;
 export type LongFaceName = typeof LONG_FACE_NAMES[number];
 
-export const SOLVED_CUBE_STATE: Record<FaceName, FaceName[][]> = {
+type CubeGrid = ('U'|'D'|'L'|'R'|'F'|'B'|'E')[][];
+export type CubeState = Record<FaceName, CubeGrid>;
+
+export const SOLVED_CUBE_STATE: CubeState = {
   U: Array(3).fill(null).map(() => Array(3).fill('U')),
   L: Array(3).fill(null).map(() => Array(3).fill('L')),
   F: Array(3).fill(null).map(() => Array(3).fill('F')),
@@ -52,13 +57,13 @@ export const SOLVED_CUBE_STATE: Record<FaceName, FaceName[][]> = {
   D: Array(3).fill(null).map(() => Array(3).fill('D')),
 };
 
-export const INITIAL_CUBE_STATE: Record<FaceName, FaceName[][]> = {
-  U: Array(3).fill(null).map(() => Array(3).fill('U')),
-  L: Array(3).fill(null).map(() => Array(3).fill('L')),
-  F: Array(3).fill(null).map(() => Array(3).fill('F')),
-  R: Array(3).fill(null).map(() => Array(3).fill('R')),
-  B: Array(3).fill(null).map(() => Array(3).fill('B')),
-  D: Array(3).fill(null).map(() => Array(3).fill('D')),
+export const EMPTY_CUBE_STATE: CubeState = {
+  U: Array(3).fill(null).map(() => Array(3).fill('E')),
+  L: Array(3).fill(null).map(() => Array(3).fill('E')),
+  F: Array(3).fill(null).map(() => Array(3).fill('E')),
+  R: Array(3).fill(null).map(() => Array(3).fill('E')),
+  B: Array(3).fill(null).map(() => Array(3).fill('E')),
+  D: Array(3).fill(null).map(() => Array(3).fill('E')),
 };
 
 
