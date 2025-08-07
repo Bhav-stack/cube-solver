@@ -19,7 +19,7 @@ const GenerateSolutionInputSchema = z.object({
 export type GenerateSolutionInput = z.infer<typeof GenerateSolutionInputSchema>;
 
 const GenerateSolutionOutputSchema = z.object({
-  solution: z.string().describe('A sequence of moves to solve the Rubik\'s Cube.'),
+  solution: z.string().describe('A space-separated sequence of moves to solve the Rubik\'s Cube (e.g., "R U R\' F2").'),
 });
 export type GenerateSolutionOutput = z.infer<typeof GenerateSolutionOutputSchema>;
 
@@ -27,28 +27,22 @@ export async function generateSolution(input: GenerateSolutionInput): Promise<Ge
   return generateSolutionFlow(input);
 }
 
-const solveCube = ai.defineTool(
-  {
-    name: 'solveCube',
-    description: 'Solves a Rubik\'s Cube given its current state using Kociemba\'s algorithm.',
-    inputSchema: z.object({
-      cubeState: z.string().describe('The current state of the Rubik\'s Cube.'),
-    }),
-    outputSchema: z.string(),
-  },
-  async input => {
-    // TODO: Implement Kociemba's algorithm or call an external API/library here.
-    // Placeholder implementation:
-    return `R U R' U'`;
-  }
-);
-
 const prompt = ai.definePrompt({
   name: 'generateSolutionPrompt',
   input: {schema: GenerateSolutionInputSchema},
   output: {schema: GenerateSolutionOutputSchema},
-  tools: [solveCube],
-  prompt: `You are a Rubik's Cube expert. Given the current state of the cube, provide a step-by-step solution to solve it. Use the solveCube tool to get the current price.
+  prompt: `You are a Rubik's Cube expert. Your task is to provide a step-by-step solution to solve the cube based on its current state.
+
+The cube's state is represented by a 54-character string. Each character corresponds to a sticker on the cube, starting with the Up face, then Right, Front, Down, Left, and finally Back face. Each face is read from top to bottom, left to right.
+
+- U: Up face (White)
+- R: Right face (Red)
+- F: Front face (Green)
+- D: Down face (Yellow)
+- L: Left face (Orange)
+- B: Back face (Blue)
+
+Given the following cube state, generate a valid, space-separated sequence of moves using standard notation to solve it.
 
 Cube State: {{{cubeState}}}
 `,
