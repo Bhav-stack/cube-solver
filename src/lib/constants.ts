@@ -1,6 +1,6 @@
 
 export const COLORS = {
-  U: 'bg-gray-100',      // Up, white
+  U: 'bg-white',      // Up, white
   D: 'bg-yellow-400', // Down, yellow
   F: 'bg-green-500',  // Front, green
   B: 'bg-blue-600',   // Back, blue
