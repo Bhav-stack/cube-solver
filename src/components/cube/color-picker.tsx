@@ -33,7 +33,7 @@ export function ColorPicker({ selectedColor, setSelectedColor, cubeState }: Colo
       <div className="grid grid-cols-3 gap-4">
         {LONG_FACE_NAMES.map((color) => {
           const shortColor = REVERSE_NOTATION_MAP[color];
-          const count = colorCounts[shortColor];
+          const count = colorCounts[shortColor] || 0;
           const isFull = count >= 9;
 
           return (

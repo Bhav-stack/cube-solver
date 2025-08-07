@@ -9,7 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { getSolution } from '@/app/actions';
 import { ColorPicker } from '@/components/cube/color-picker';
 import { CubeInput } from '@/components/cube/cube-input';
-import { INITIAL_CUBE_STATE, type FaceName, REVERSE_NOTATION_MAP, type LongFaceName } from '@/lib/constants';
+import { INITIAL_CUBE_STATE, type FaceName, REVERSE_NOTATION_MAP, type LongFaceName, SOLVED_CUBE_STATE } from '@/lib/constants';
 import { SolutionDisplay } from '@/components/cube/solution-display';
 
 // The AI model expects the cube state string in U, R, F, D, L, B order.
@@ -23,7 +23,7 @@ export default function Home() {
   const { toast } = useToast();
 
   const handleReset = () => {
-    setCubeState(INITIAL_CUBE_STATE);
+    setCubeState(SOLVED_CUBE_STATE);
     setSolution(null);
     toast({
       title: 'Cube Reset',
