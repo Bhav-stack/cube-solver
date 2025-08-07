@@ -8,7 +8,7 @@ export const COLORS: Record<string, string> = {
   Right: 'bg-red-500',    // Right, red
 } as const;
 
-export const COLOR_NAMES: Record<string, string> = {
+export const COLOR_NAMES: Record<LongFaceName, string> = {
   Up: 'White',
   Down: 'Yellow',
   Front: 'Green',

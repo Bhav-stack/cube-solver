@@ -1,8 +1,10 @@
+
 'use client';
 
 import { CubeFace } from './cube-face';
-import { FACE_LAYOUT, type FaceName, NOTATION_MAP } from '@/lib/constants';
+import { FACE_LAYOUT, type FaceName, NOTATION_MAP, COLOR_NAMES, LongFaceName } from '@/lib/constants';
 import type { Dispatch, SetStateAction } from 'react';
+import { useToast } from '@/hooks/use-toast';
 
 interface CubeInputProps {
   cubeState: Record<FaceName, FaceName[][]>;
@@ -12,8 +14,33 @@ interface CubeInputProps {
 }
 
 export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = false }: CubeInputProps) {
+  const { toast } = useToast();
+  
   const handleSquareClick = (face: FaceName, row: number, col: number) => {
     if (disabled) return;
+
+    const colorCounts: Record<FaceName, number> = { U: 0, D: 0, F: 0, B: 0, L: 0, R: 0 };
+    for (const f of Object.values(cubeState)) {
+      for (const r of f) {
+        for (const color of r) {
+            if(colorCounts[color] !== undefined) {
+                colorCounts[color]++;
+            }
+        }
+      }
+    }
+
+    const currentSquareColor = cubeState[face][row][col];
+
+    if (colorCounts[selectedColor] >= 9 && selectedColor !== currentSquareColor) {
+      toast({
+        variant: 'destructive',
+        title: 'Color Limit Reached',
+        description: `You cannot use the ${COLOR_NAMES[NOTATION_MAP[selectedColor]]} color more than 9 times.`,
+      });
+      return;
+    }
+
     setCubeState(prevState => {
       const newFaceState = prevState[face].map(r => [...r]);
       newFaceState[row][col] = selectedColor;
@@ -46,3 +73,4 @@ export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = f
     </div>
   );
 }
+

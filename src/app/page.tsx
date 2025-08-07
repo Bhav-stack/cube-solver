@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -80,7 +81,7 @@ export default function Home() {
               <CardHeader>
                 <CardTitle className="font-headline">Cube Configuration</CardTitle>
                 <CardDescription>
-                  Select a color, then click the squares to paint your scrambled cube.
+                  Select a color, then click the squares to paint your scrambled cube. A color can be used a maximum of 9 times.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -103,6 +104,7 @@ export default function Home() {
                 <ColorPicker
                   selectedColor={selectedColor}
                   setSelectedColor={setSelectedColor}
+                  cubeState={cubeState}
                 />
                 <div className="flex flex-col gap-3 pt-6 border-t">
                   <Button
