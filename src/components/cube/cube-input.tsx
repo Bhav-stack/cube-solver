@@ -1,0 +1,48 @@
+'use client';
+
+import { CubeFace } from './cube-face';
+import { FACE_LAYOUT, type FaceName } from '@/lib/constants';
+import type { Dispatch, SetStateAction } from 'react';
+
+interface CubeInputProps {
+  cubeState: Record<FaceName, FaceName[][]>;
+  setCubeState: Dispatch<SetStateAction<Record<FaceName, FaceName[][]>>>;
+  selectedColor: FaceName;
+  disabled?: boolean;
+}
+
+export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = false }: CubeInputProps) {
+  const handleSquareClick = (face: FaceName, row: number, col: number) => {
+    if (disabled) return;
+    setCubeState(prevState => {
+      const newFaceState = prevState[face].map(r => [...r]);
+      newFaceState[row][col] = selectedColor;
+      return {
+        ...prevState,
+        [face]: newFaceState,
+      };
+    });
+  };
+
+  return (
+    <div className="flex justify-center items-center p-4">
+      <div className="grid grid-cols-4 grid-rows-3 gap-2" style={{'--gap': '0.5rem'} as React.CSSProperties}>
+        {FACE_LAYOUT.map(({ face, row, col }) => (
+          <div
+            key={face}
+            className="flex flex-col items-center justify-center"
+            style={{ gridRow: row + 1, gridColumn: col + 1 }}
+          >
+            <span className="mb-2 text-sm font-bold text-muted-foreground tracking-widest">{face}</span>
+            <CubeFace
+              face={face}
+              faceState={cubeState[face]}
+              onSquareClick={handleSquareClick}
+              disabled={disabled}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
