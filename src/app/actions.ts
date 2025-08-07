@@ -1,5 +1,8 @@
 'use server';
 
+import { config } from 'dotenv';
+config();
+
 import { generateSolution } from '@/ai/flows/generate-solution';
 import { z } from 'zod';
 
