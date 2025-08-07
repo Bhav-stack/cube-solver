@@ -1,24 +1,46 @@
 
-export const COLORS = {
-  U: 'bg-white',      // Up, white
-  D: 'bg-yellow-400', // Down, yellow
-  F: 'bg-green-500',  // Front, green
-  B: 'bg-blue-600',   // Back, blue
-  L: 'bg-orange-500', // Left, orange
-  R: 'bg-red-500',    // Right, red
+export const COLORS: Record<string, string> = {
+  Up: 'bg-white',      // Up, white
+  Down: 'bg-yellow-400', // Down, yellow
+  Front: 'bg-green-500',  // Front, green
+  Back: 'bg-blue-600',   // Back, blue
+  Left: 'bg-orange-500', // Left, orange
+  Right: 'bg-red-500',    // Right, red
 } as const;
 
-export const COLOR_NAMES: Record<keyof typeof COLORS, string> = {
-  U: 'White',
-  D: 'Yellow',
-  F: 'Green',
-  B: 'Blue',
-  L: 'Orange',
-  R: 'Red',
+export const COLOR_NAMES: Record<string, string> = {
+  Up: 'White',
+  Down: 'Yellow',
+  Front: 'Green',
+  Back: 'Blue',
+  Left: 'Orange',
+  Right: 'Red',
 };
+
+export const NOTATION_MAP: Record<FaceName, LongFaceName> = {
+  U: 'Up',
+  D: 'Down',
+  F: 'Front',
+  B: 'Back',
+  L: 'Left',
+  R: 'Right',
+};
+
+export const REVERSE_NOTATION_MAP: Record<LongFaceName, FaceName> = {
+  Up: 'U',
+  Down: 'D',
+  Front: 'F',
+  Back: 'B',
+  Left: 'L',
+  Right: 'R',
+};
+
 
 export const FACE_NAMES = ['U', 'L', 'F', 'R', 'B', 'D'] as const;
 export type FaceName = typeof FACE_NAMES[number];
+
+export const LONG_FACE_NAMES = ['Up', 'Left', 'Front', 'Right', 'Back', 'Down'] as const;
+export type LongFaceName = typeof LONG_FACE_NAMES[number];
 
 export const INITIAL_CUBE_STATE: Record<FaceName, FaceName[][]> = {
   U: Array(3).fill(null).map(() => Array(3).fill('U')),

@@ -1,12 +1,12 @@
 'use client';
 
-import { COLORS, COLOR_NAMES, FaceName } from '@/lib/constants';
+import { COLORS, COLOR_NAMES, LongFaceName, LONG_FACE_NAMES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import type { Dispatch, SetStateAction } from 'react';
 
 interface ColorPickerProps {
-  selectedColor: FaceName;
-  setSelectedColor: Dispatch<SetStateAction<FaceName>>;
+  selectedColor: LongFaceName;
+  setSelectedColor: Dispatch<SetStateAction<LongFaceName>>;
 }
 
 export function ColorPicker({ selectedColor, setSelectedColor }: ColorPickerProps) {
@@ -14,7 +14,7 @@ export function ColorPicker({ selectedColor, setSelectedColor }: ColorPickerProp
     <div className="flex flex-col items-center gap-4">
       <h3 className="text-lg font-medium text-center">Select a Color</h3>
       <div className="grid grid-cols-3 gap-4">
-        {(Object.keys(COLORS) as FaceName[]).map((color) => (
+        {LONG_FACE_NAMES.map((color) => (
           <div key={color} className="flex flex-col items-center gap-1.5">
             <button
               type="button"

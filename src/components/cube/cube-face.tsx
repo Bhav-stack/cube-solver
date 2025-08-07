@@ -1,6 +1,6 @@
 'use client';
 
-import { COLORS, type FaceName } from '@/lib/constants';
+import { COLORS, type FaceName, NOTATION_MAP } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
 interface CubeFaceProps {
@@ -22,7 +22,7 @@ export function CubeFace({ face, faceState, onSquareClick, disabled = false }: C
             onClick={() => onSquareClick(face, rowIndex, colIndex)}
             className={cn(
               'w-8 h-8 md:w-10 md:h-10 rounded-sm border border-black/20',
-              COLORS[color],
+              COLORS[NOTATION_MAP[color]],
               'transition-all duration-150',
               !disabled && 'hover:scale-110 hover:z-10 focus:scale-110 focus:z-10 focus:outline-none focus:ring-2 ring-offset-2 ring-accent'
             )}

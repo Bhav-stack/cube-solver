@@ -1,7 +1,7 @@
 'use client';
 
 import { CubeFace } from './cube-face';
-import { FACE_LAYOUT, type FaceName } from '@/lib/constants';
+import { FACE_LAYOUT, type FaceName, NOTATION_MAP } from '@/lib/constants';
 import type { Dispatch, SetStateAction } from 'react';
 
 interface CubeInputProps {
@@ -33,7 +33,7 @@ export function CubeInput({ cubeState, setCubeState, selectedColor, disabled = f
             className="flex flex-col items-center justify-center"
             style={{ gridRow: row + 1, gridColumn: col + 1 }}
           >
-            <span className="mb-2 text-sm font-bold text-muted-foreground tracking-widest">{face}</span>
+            <span className="mb-2 text-sm font-bold text-muted-foreground tracking-widest">{NOTATION_MAP[face]}</span>
             <CubeFace
               face={face}
               faceState={cubeState[face]}
