@@ -29,6 +29,15 @@ export const NOTATION_MAP: Record<FaceName | 'E', LongFaceName | 'Empty'> = {
   E: 'Empty',
 };
 
+export const LONG_FACE_NAMES_MAP: Record<FaceName, LongFaceName> = {
+  U: 'Up',
+  D: 'Down',
+  F: 'Front',
+  B: 'Back',
+  L: 'Left',
+  R: 'Right',
+};
+
 export const REVERSE_NOTATION_MAP: Record<LongFaceName, FaceName> = {
   Up: 'U',
   Down: 'D',

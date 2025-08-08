@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Play, Pause, ChevronLeft, ChevronRight, RefreshCcw, Lightbulb } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { COLORS, NOTATION_MAP, FACE_LAYOUT, type FaceName } from '@/lib/constants';
+import { COLORS, NOTATION_MAP, FACE_LAYOUT, type FaceName, LONG_FACE_NAMES_MAP } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { CubeFaceMini } from './cube-face-mini';
 
@@ -23,6 +23,27 @@ const getMoveFace = (move: string): FaceName | 'E' => {
     return 'E';
 }
 
+const getMoveDescription = (move: string): string => {
+    if (!move) return '';
+
+    const faceChar = move.charAt(0) as FaceName;
+    const modifier = move.slice(1);
+
+    const faceName = LONG_FACE_NAMES_MAP[faceChar];
+    if (!faceName) return 'Invalid move';
+
+    let direction = '';
+    if (modifier === "'") {
+        direction = 'counter-clockwise';
+    } else if (modifier === '2') {
+        direction = '180 degrees';
+    } else {
+        direction = 'clockwise';
+    }
+
+    return `Turn the ${faceName} face ${direction}.`;
+}
+
 
 export function SolutionDisplay({ solution }: SolutionDisplayProps) {
   const moves = useMemo(() => solution.split(' ').filter(Boolean), [solution]);
@@ -33,6 +54,7 @@ export function SolutionDisplay({ solution }: SolutionDisplayProps) {
   const moveFace = useMemo(() => getMoveFace(currentMove || ''), [currentMove]);
   const longFaceName = useMemo(() => NOTATION_MAP[moveFace], [moveFace]);
   const faceColorClass = useMemo(() => COLORS[longFaceName] || COLORS['Empty'], [longFaceName]);
+  const moveDescription = useMemo(() => getMoveDescription(currentMove || ''), [currentMove]);
 
   const handleNext = useCallback(() => {
     if (currentMoveIndex < moves.length - 1) {
@@ -103,22 +125,12 @@ export function SolutionDisplay({ solution }: SolutionDisplayProps) {
             </div>
         </div>
         <div className="w-full text-center space-y-4">
-            <div className='h-16 flex flex-col items-center justify-center'>
+            <div className='h-20 flex flex-col items-center justify-center gap-2'>
                 <p className="text-sm text-muted-foreground">
                     Step {currentMoveIndex + 1} of {moves.length}
                 </p>
-                <p className={cn("text-4xl font-bold font-headline transition-colors", 
-                    {
-                        'text-red-500': moveFace === 'R',
-                        'text-orange-500': moveFace === 'L',
-                        'text-white': moveFace === 'U' && typeof window !== 'undefined' && document.body.classList.contains('dark'),
-                        'text-gray-800': moveFace === 'U' && typeof window !== 'undefined' && !document.body.classList.contains('dark'),
-                        'text-yellow-400': moveFace === 'D',
-                        'text-green-500': moveFace === 'F',
-                        'text-blue-600': moveFace === 'B',
-                    }
-                )}>
-                    {longFaceName} Face
+                <p className="text-lg font-semibold h-6">
+                    {moveDescription}
                 </p>
             </div>
             <div className="flex justify-center items-center gap-2">
