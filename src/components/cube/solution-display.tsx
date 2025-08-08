@@ -6,21 +6,23 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Play, Pause, ChevronLeft, ChevronRight, RefreshCcw, Lightbulb } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { COLORS, NOTATION_MAP } from '@/lib/constants';
+import { COLORS, NOTATION_MAP, FACE_LAYOUT, type FaceName } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import { CubeFaceMini } from './cube-face-mini';
 
 interface SolutionDisplayProps {
   solution: string;
 }
 
-const getMoveFace = (move: string): keyof typeof NOTATION_MAP => {
+const getMoveFace = (move: string): FaceName | 'E' => {
     if (!move) return 'E';
-    const faceChar = move.charAt(0) as keyof typeof NOTATION_MAP;
+    const faceChar = move.charAt(0) as FaceName;
     if (NOTATION_MAP[faceChar]) {
         return faceChar;
     }
     return 'E';
 }
+
 
 export function SolutionDisplay({ solution }: SolutionDisplayProps) {
   const moves = useMemo(() => solution.split(' ').filter(Boolean), [solution]);
@@ -28,7 +30,7 @@ export function SolutionDisplay({ solution }: SolutionDisplayProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   
   const currentMove = useMemo(() => moves[currentMoveIndex] || null, [moves, currentMoveIndex]);
-  const moveFace = useMemo(() => getMoveFace(currentMove), [currentMove]);
+  const moveFace = useMemo(() => getMoveFace(currentMove || ''), [currentMove]);
   const longFaceName = useMemo(() => NOTATION_MAP[moveFace], [moveFace]);
   const faceColorClass = useMemo(() => COLORS[longFaceName] || COLORS['Empty'], [longFaceName]);
 
@@ -79,9 +81,25 @@ export function SolutionDisplay({ solution }: SolutionDisplayProps) {
         <CardDescription>Follow the steps to solve your cube. Click play or use the arrows.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col items-center gap-6">
-        <div className="w-full h-64 flex items-center justify-center bg-muted/30 rounded-lg">
-            <div className={cn("w-48 h-48 rounded-2xl shadow-lg flex items-center justify-center transition-all duration-300", faceColorClass)}>
-                <span className="text-8xl font-bold text-black/70" style={{'WebkitTextStroke': '2px white', 'paintOrder': 'stroke fill' }}>{currentMove}</span>
+        <div className="w-full h-64 flex items-center justify-center bg-muted/30 rounded-lg p-4">
+            <div className="flex flex-col items-center gap-4">
+                <div className={cn("px-4 py-2 rounded-lg shadow-inner", faceColorClass)}>
+                  <span className="text-5xl font-bold text-black/70" style={{'WebkitTextStroke': '2px white', 'paintOrder': 'stroke fill' }}>{currentMove}</span>
+                </div>
+                <div className="grid grid-cols-4 grid-rows-3 gap-1">
+                    {FACE_LAYOUT.map(({ face, row, col }) => (
+                    <div
+                        key={face}
+                        className="flex items-center justify-center"
+                        style={{ gridRow: row + 1, gridColumn: col + 1 }}
+                    >
+                        <CubeFaceMini
+                            face={face}
+                            isHighlighted={face === moveFace}
+                        />
+                    </div>
+                    ))}
+                </div>
             </div>
         </div>
         <div className="w-full text-center space-y-4">
@@ -89,12 +107,12 @@ export function SolutionDisplay({ solution }: SolutionDisplayProps) {
                 <p className="text-sm text-muted-foreground">
                     Step {currentMoveIndex + 1} of {moves.length}
                 </p>
-                <p className={cn("text-4xl font-bold font-headline", 
+                <p className={cn("text-4xl font-bold font-headline transition-colors", 
                     {
                         'text-red-500': moveFace === 'R',
                         'text-orange-500': moveFace === 'L',
-                        'text-white': moveFace === 'U' && document.body.classList.contains('dark'),
-                        'text-gray-800': moveFace === 'U' && !document.body.classList.contains('dark'),
+                        'text-white': moveFace === 'U' && typeof window !== 'undefined' && document.body.classList.contains('dark'),
+                        'text-gray-800': moveFace === 'U' && typeof window !== 'undefined' && !document.body.classList.contains('dark'),
                         'text-yellow-400': moveFace === 'D',
                         'text-green-500': moveFace === 'F',
                         'text-blue-600': moveFace === 'B',
